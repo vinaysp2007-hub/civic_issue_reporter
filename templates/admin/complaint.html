@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>All Complaints</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+    <div class="sidebar">
+
+        <h2>Municipality Admin</h2>
+
+        <a href="/admin/dashboard">Dashboard</a>
+        <a href="/admin/complaints">Complaints</a>
+
+    </div>
+
+    <div class="main">
+
+        <div class="history-container">
+
+            <h1 class="history-heading">
+                📋 All Complaints
+            </h1>
+
+            <table class="history-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+
+                        <th>Citizen</th>
+
+                        <th>Issue Image</th>
+
+                        <th>Issue Title</th>
+
+                        <th>Category</th>
+
+                        <th>Status</th>
+
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for complaint in complaints %}
+
+                    <tr>
+
+                        <td>{{ complaint[0] }}</td>
+
+                        <td>{{ complaint[10] }}</td>
+
+                        <td>
+                            <img src="/uploads/{{ complaint[4] }}" class="complaint-image">
+                        </td>
+
+                        <td>{{ complaint[1] }}</td>
+
+                        <td>{{ complaint[3] }}</td>
+
+                        <td>
+                            <span class="status {{ complaint[6]|lower|replace(' ','-') }}">
+                                {{ complaint[6] }}
+                            </span>
+                        </td>
+
+                        <td>
+
+                            {% if complaint[6] == "Pending" %}
+
+                            <a href="/admin/update/{{ complaint[0] }}" class="view-btn">
+                                Assign Worker
+                            </a>
+
+                            {% elif complaint[6] == "Assigned" %}
+
+                            <span style="color:orange;font-weight:bold;">
+                                Assigned
+                            </span>
+
+                            {% elif complaint[6] == "In Progress" %}
+
+                            <span style="color:blue;font-weight:bold;">
+                                In Progress
+                            </span>
+
+                            {% elif complaint[6] == "Resolved" %}
+
+                            <span style="color:green;font-weight:bold;">
+                                Completed
+                            </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

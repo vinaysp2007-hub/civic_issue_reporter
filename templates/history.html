@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Complaint History</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+
+</head>
+
+<body>
+
+    <div class="history-page">
+
+        <div class="history-container">
+
+            <h1 class="history-heading">📋 My Complaint History</h1>
+
+            <table class="history-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+
+                        <th>Citizen</th>
+
+                        <th>Issue Image</th>
+
+                        <th>Issue Title</th>
+
+                        <th>Category</th>
+
+                        <th>Status</th>
+
+                        <th>Date</th>
+
+                        <th>View</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for complaint in complaints %}
+
+                    <tr>
+
+                        <!-- <td>{{ complaint[0] }}</td> -->
+                        <td>{{ loop.index }}</td>
+
+
+                        <td>{{ complaint[10] }}</td>
+
+                        <td>
+
+                            <img src="/uploads/{{complaint[4]}}" alt="Complaint Image" class="complaint-image">
+
+                        </td>
+
+                        <td>{{ complaint[1] }}</td>
+
+                        <td>{{ complaint[3] }}</td>
+
+                        <td>
+
+                            <span class="status {{ complaint[6]|lower|replace(' ','-') }}">
+
+                                {{ complaint[6] }}
+
+                            </span>
+
+                        </td>
+
+                        <td>{{ complaint[9] }}</td>
+
+                        <td>
+
+                            <a href="/complaint/view/{{ complaint[0] }}" class="view-btn">
+
+                                View Details
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

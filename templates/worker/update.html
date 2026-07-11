@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Update Complaint</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Complaint Details</h2>
+
+    <table border="1" cellpadding="10" cellspacing="0" width="100%">
+
+        <tr>
+            <th>Title</th>
+            <td>{{ complaint[1] }}</td>
+        </tr>
+
+        <tr>
+            <th>Description</th>
+            <td>{{ complaint[2] }}</td>
+        </tr>
+
+        <tr>
+            <th>Category</th>
+            <td>{{ complaint[3] }}</td>
+        </tr>
+
+        <tr>
+            <th>Image</th>
+            <td>
+                <img src="/static/uploads/{{ complaint[4] }}" width="250">
+            </td>
+        </tr>
+
+        <tr>
+            <th>Location</th>
+            <td>{{ complaint[5] }}</td>
+        </tr>
+
+        <tr>
+            <th>Current Status</th>
+            <td>{{ complaint[6] }}</td>
+        </tr>
+
+    </table>
+
+    <br>
+
+    <form method="POST">
+
+        <label><b>Update Status</b></label>
+
+        <select name="status">
+
+            <option value="Assigned"
+                {% if complaint[6]=="Assigned" %}selected{% endif %}>
+                Assigned
+            </option>
+
+            <option value="In Progress"
+                {% if complaint[6]=="In Progress" %}selected{% endif %}>
+                In Progress
+            </option>
+
+            <option value="Resolved"
+                {% if complaint[6]=="Resolved" %}selected{% endif %}>
+                Resolved
+            </option>
+
+        </select>
+
+        <br><br>
+
+        <button type="submit">
+            Update Status
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="/worker/dashboard">← Back to Dashboard</a>
+
+</div>
+
+</body>
+
+</html>

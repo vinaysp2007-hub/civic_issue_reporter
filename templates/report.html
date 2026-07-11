@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Report Issue</title>
+
+<link rel="stylesheet" href="/static/css/style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="report-header">
+
+<div class="report-icon">📢</div>
+
+<h2>Report Civic Issue</h2>
+
+<p>
+Help improve your community by reporting civic issues.
+Fill in the details below and submit your complaint.
+</p>
+
+</div>
+
+<form method="POST" enctype="multipart/form-data">
+
+<input
+type="text"
+name="title"
+placeholder="Issue Title"
+required>
+
+<select name="category" required>
+
+<option value="">Select Category</option>
+
+<option>Garbage</option>
+
+<option>Street Light</option>
+
+<option>Sewage</option>
+
+<option>Pothole</option>
+
+<option>Water Leakage</option>
+
+<option>Tree Damage</option>
+
+</select>
+
+<textarea
+name="description"
+rows="5"
+placeholder="Describe the issue..."
+required></textarea>
+
+<label class="upload-label">
+📷 Upload Issue Image
+</label>
+
+<input
+type="file"
+name="image"
+required>
+
+<label class="upload-label">
+📍 Issue Location
+</label>
+
+<input
+type="text"
+id="location"
+name="location"
+placeholder="Location">
+
+<button
+type="button"
+onclick="getLocation()">
+📍 Get My Location
+</button>
+
+<br><br>
+
+<button type="submit">
+
+Submit Complaint
+
+</button>
+
+</form>
+
+</div>
+
+<script src="/static/js/main.js"></script>
+
+</body>
+
+</html>

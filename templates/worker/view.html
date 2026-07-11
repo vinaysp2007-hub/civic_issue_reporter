@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Complaint Details</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Complaint Details</h2>
+
+    <table border="1" cellpadding="10" cellspacing="0" width="100%">
+
+        <tr>
+            <th>Title</th>
+            <td>{{ complaint[1] }}</td>
+        </tr>
+
+        <tr>
+            <th>Category</th>
+            <td>{{ complaint[3] }}</td>
+        </tr>
+
+        <tr>
+            <th>Description</th>
+            <td>{{ complaint[2] }}</td>
+        </tr>
+
+        <tr>
+            <th>Location</th>
+            <td>{{ complaint[5] }}</td>
+        </tr>
+
+        <tr>
+            <th>Status</th>
+            <td>{{ complaint[6] }}</td>
+        </tr>
+
+        <tr>
+            <th>Image</th>
+            <td>
+                <img src="/uploads/{{ complaint[4] }}" width="300">
+            </td>
+        </tr>
+
+    </table>
+
+    <br>
+
+    {% if complaint[6] == "Assigned" %}
+
+        <a href="{{ url_for('worker.start_work', id=complaint[0]) }}">
+            <button>Start Work</button>
+        </a>
+
+    {% elif complaint[6] == "In Progress" %}
+
+        <a href="/worker/resolve/{{ complaint[0] }}">
+            <button>Resolve</button>
+        </a>
+
+    {% else %}
+
+        <button disabled>Complaint Resolved</button>
+
+    {% endif %}
+
+    <br><br>
+
+    <a href="/worker/dashboard">
+        Back
+    </a>
+
+</div>
+
+</body>
+
+</html>

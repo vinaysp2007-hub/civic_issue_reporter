@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Admin Dashboard</title>
+
+<link rel="stylesheet" href="/static/css/style.css">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2>Municipality Admin</h2>
+
+<a href="/admin/dashboard">Dashboard</a>
+
+<a href="/admin/complaints">All Complaints</a>
+
+<a href="#" onclick="confirmLogout()">🚪 Logout</a>
+
+</div>
+
+<div class="main">
+
+<div class="dashboard-header">
+
+<h1>🏛 Municipality Admin Dashboard</h1>
+
+<p>
+Monitor complaints, assign workers and track issue resolution
+across your municipality.
+</p>
+
+</div>
+
+<div class="cards">
+
+<div class="card total-card">
+
+<h2>{{total}}</h2>
+
+<p>Total Complaints</p>
+
+</div>
+
+<div class="card pending-card">
+
+<h2>{{pending}}</h2>
+
+<p>Pending</p>
+
+</div>
+
+<div class="card progress-card">
+
+<h2>{{progress}}</h2>
+
+<p>In Progress</p>
+
+</div>
+
+<div class="card resolved-card">
+
+<h2>{{resolved}}</h2>
+
+<p>Resolved</p>
+
+</div>
+
+</div>
+
+<div class="quick">
+
+    <h2>Quick Actions</h2>
+
+    <div class="action-grid">
+
+        <a href="/admin/complaints" class="action-card">
+
+            <div class="icon">📋</div>
+
+            <h3>All Complaints</h3>
+
+            <p>
+                View all complaints submitted by citizens and manage them.
+            </p>
+
+        </a>
+
+        <a href="#"
+        class="action-card"
+        onclick="confirmLogout()">
+
+            <div class="icon">🚪</div>
+
+            <h3>Logout</h3>
+
+            <p>
+                Securely sign out from the administrator account.
+            </p>
+
+        </a>
+
+    </div>
+
+</div>
+
+</div>
+
+<script>
+    let lastBackTime = 0;
+
+history.pushState(null, "", location.href);
+
+window.addEventListener("popstate", function (event) {
+    const now = Date.now();
+      if (now - lastBackTime < 500) {
+        // Double back detected (within 500 ms)
+ myBackHandler();    }
+
+    lastBackTime = now;
+    // Your function
+    myBackHandler();
+
+    // Keep the user on the current page (not guaranteed in all browsers)
+    history.pushState(null, "", location.href);
+});
+
+function myBackHandler() {
+    window.location.href = "/admin/dashboard";
+    //alert("Back button pressed!");
+    // You can do other actions here
+}
+</script>
+
+<script>
+function confirmLogout() {
+
+    if (confirm("Are you sure you want to logout?")) {
+        window.location.href = "/logout";
+    }
+
+}
+</script>
+
+</body>
+
+</html>

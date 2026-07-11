@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Assign Worker</title>
+
+<link rel="stylesheet" href="/static/css/style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="report-header">
+
+<div class="report-icon">👷</div>
+
+<h2>Assign Worker</h2>
+
+<p>
+Select a municipality worker to handle this complaint.
+<br><br>
+Once assigned, the complaint status will become
+<b>Assigned</b>.
+</p>
+
+</div>
+
+<form method="POST">
+
+<label><b>Select Worker</b></label>
+
+<select name="worker_id" required>
+
+    <option value="">Select Worker</option>
+
+    {% for worker in workers %}
+
+    <option value="{{ worker[0] }}">
+        {{ worker[1] }}
+    </option>
+
+    {% endfor %}
+
+</select>
+
+<button type="submit">
+    Assign Worker
+</button>
+
+</form>
+
+</div>
+
+</body>
+
+</html>

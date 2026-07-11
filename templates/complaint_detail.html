@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Complaint Details</title>
+
+<link rel="stylesheet" href="/static/css/style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>{{ complaint.title }}</h2>
+
+<img
+src="/uploads/{{ complaint.image }}"
+width="100%">
+
+<h3>Category</h3>
+
+<p>{{ complaint[3] }}</p>
+
+<h3>Description</h3>
+
+<p>{{ complaint[2] }}</p>
+
+<h3>Location</h3>
+
+<p>{{ complaint[5] }}</p>
+
+<h3>Status</h3>
+
+<p>{{ complaint[6] }}</p>
+
+<h3>Submitted On</h3>
+
+<p>{{ complaint[9] }}</p>
+
+<a href="/history">
+← Back
+</a>
+
+</div>
+
+</body>
+
+</html>

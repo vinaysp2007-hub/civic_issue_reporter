@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Worker Dashboard</title>
+
+<link rel="stylesheet" href="/static/css/style.css">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2>👷 Worker Panel</h2>
+
+<a href="/worker/dashboard">Dashboard</a>
+
+<a href="#" onclick="confirmLogout()">Logout</a>
+
+</div>
+
+<div class="main">
+
+<div class="dashboard-header">
+
+<h1>👷 Assigned Complaints</h1>
+
+<p>
+
+View your assigned complaints, start work and mark them as resolved after completion.
+
+</p>
+
+</div>
+
+<div class="quick">
+
+<div class="action-grid">
+
+{% for complaint in complaints %}
+
+<div class="action-card">
+
+<div class="icon">📋</div>
+
+<h3>{{ complaint[1] }}</h3>
+
+<p>
+
+<b>Category:</b> {{ complaint[3] }}<br><br>
+
+<b>Status:</b>
+
+<span class="{{ complaint[6]|lower|replace(' ','-') }}">
+
+{{ complaint[6] }}
+
+</span>
+
+</p>
+
+<br>
+
+<a href="/worker/view/{{ complaint[0] }}" class="btn">
+    View Complaint
+</a>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function confirmLogout(){
+
+return confirm("Are you sure you want to logout?");
+
+}
+
+</script>
+
+<script>
+function confirmLogout() {
+
+    if (confirm("Are you sure you want to logout?")) {
+        window.location.href = "/logout";
+    }
+
+}
+</script>
+
+</body>
+
+</html>
