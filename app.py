@@ -26,9 +26,10 @@ app.register_blueprint(worker)
 def home():
     return render_template("index.html")
 
-@app.route("/uploads/<filename>")
-def uploaded_file(filename):
-    return send_from_directory("routes/uploads", filename)
+# @app.route("/uploads/<filename>")
+# def uploaded_file(filename):
+#     # return send_from_directory("routes/uploads", filename)
+#     return filename
 
 @app.route("/logout")
 def logout():

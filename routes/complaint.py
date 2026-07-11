@@ -1,6 +1,7 @@
 from flask import Blueprint, render_template, request, redirect, session
 from werkzeug.utils import secure_filename
 from database import get_db
+from supabase_client import supabase
 import os
 import uuid
 
@@ -31,8 +32,18 @@ def report():
         extension = os.path.splitext(original_filename)[1]
 
         filename = f"{uuid.uuid4().hex}{extension}"
+        image_data = image.read()
 
-        image.save(os.path.join(UPLOAD_FOLDER, filename))
+        supabase.storage.from_("uploads").upload(
+            path=filename,
+            file=image_data,
+            file_options={
+                "content-type": image.mimetype
+            }
+        )
+        image_url = supabase.storage.from_("uploads").get_public_url(filename)
+
+        # image.save(os.path.join(UPLOAD_FOLDER, filename))
 
         conn = get_db()
         cur = conn.cursor()
@@ -44,7 +55,8 @@ def report():
             title,
             description,
             category,
-            filename,
+            # filename,
+            image_url,
             location,
             'Pending',
             session["user_id"]
