@@ -13,6 +13,8 @@ def get_db():
     )
     return conn
  
+
+
 def init_db():
     conn = get_db()
     cur = conn.cursor()
